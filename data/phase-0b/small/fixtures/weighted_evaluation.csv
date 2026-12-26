@@ -1,0 +1,4 @@
+group,population_n,shown_n,inclusion_probability,positive_shown
+a,10,5,0.5,2
+b,10,2,0.2,1
+c,10,10,1.0,4

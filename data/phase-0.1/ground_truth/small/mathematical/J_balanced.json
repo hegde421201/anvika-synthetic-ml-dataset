@@ -1,0 +1,4 @@
+{
+  "calibration": "E[Y|p]=p in population; finite samples fluctuate",
+  "population_prevalence": 0.5
+}

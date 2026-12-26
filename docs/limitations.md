@@ -1,0 +1,17 @@
+# Limitations
+
+The entire dataset is synthetic. The baseline's 10,000 customers and extension's 300 selected customers form small controlled scenarios. They are not representative of actual shoppers, advertisers, fraud, language or platform operations. Business assumptions, prices, taxes, costs, demographics, causal effects and prevalence are illustrative inputs.
+
+The baseline has simplified channel choice, subscription fulfillment, refunds, loyalty and accounting. It does not model stock, warehouse capacity, actual addresses or a complete ledger. Payment delays are zero in that scenario. Baseline nominal campaign budgets are not enforced like Phase 0B CPC budgets. Ordinary purchases stop 21 days before the baseline administrative end; interpret this as observation coverage, not a genuine decline in demand.
+
+Repeated customers, subscriptions, products, requests and templates create dependence. Some observed associations are confounded or weak despite a controlled conditional mechanism. Administrative customer categories are not validated behavioral segments. Enterprise acceptance intent differs from observed purchase response; enterprise campaigns are excluded from causal exercises. Synthetic randomized fixtures do not establish commercial treatment efficacy.
+
+Phase 0B candidate relevance applies to retrieved judged sets. It does not provide exhaustive catalogue relevance or learned semantic retrieval. Exploration propensities are conditional on those sets. Deterministic zero-support candidates and unlogged retrieval bias prevent unsupported full-catalogue policy claims. Cold-start extension customers can still be established baseline accounts. No ranking, retrieval, auction or serving model is implemented.
+
+Phase 0B transactions are an alternative simulation scenario, not additional baseline sales. Separate namespaces prevent additive accounting interpretations. Payment simulations do not contain real card data, verification procedures or operational fraud-evasion instructions. Fraud is rare, overlapping and subject to controlled drift; noisy observed labels arrive after 2–45 days. Missing labels and incomplete maximum follow-up require explicit handling.
+
+Moderation uses original templates and safe category placeholders. Benign criticism, quoted policy discussion and ambiguous cases are included, but the vocabulary remains small. Template/customer/conversation disjointness prevents some direct leakage; it does not establish realistic language understanding, moderation robustness, fairness or policy completeness. Annotation majority votes can disagree with simulator truth.
+
+Mathematical fixtures isolate intended algebraic and probabilistic properties. They are not evidence of learned algorithm performance. Fixed attention, graph, source/target and scarce-label examples do not constitute trained transfer, self-supervised or neural models. Known probabilities and effects are oracle teaching inputs. Reuse of true risks or effects as ordinary features invalidates a prediction experiment.
+
+This public repository preserves approved files and adds publication documentation and integrity utilities. It does not supply the original generator environment or a new source-code certification. Byte equality is independently verifiable; correctness, realism and generalization require separate scientific judgment. Read the [research disclaimer](../DISCLAIMER.md).

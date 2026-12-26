@@ -1,0 +1,29 @@
+{
+  "orthogonal_rows": [
+    0,
+    1
+  ],
+  "projection_5_onto_0": [
+    1,
+    0,
+    0
+  ],
+  "roles": [
+    "customer",
+    "customer",
+    "customer",
+    "product",
+    "product",
+    "product"
+  ],
+  "scale": 2,
+  "scaled_rows": [
+    0,
+    3
+  ],
+  "sum_rows": [
+    0,
+    1,
+    2
+  ]
+}

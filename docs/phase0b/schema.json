@@ -1,0 +1,2139 @@
+{
+  "feature_allowlists": {
+    "ads": {
+      "ad_impressions": [
+        "position",
+        "shown_at"
+      ],
+      "ads": [
+        "product_id",
+        "creative",
+        "bid_paise",
+        "cpc_paise"
+      ]
+    },
+    "fraud": {
+      "authorizations": [
+        "customer_id",
+        "device_id",
+        "product_id",
+        "attempted_at",
+        "amount_paise",
+        "velocity_1h",
+        "new_device"
+      ]
+    },
+    "moderation": {
+      "posts": [
+        "text",
+        "content_type",
+        "created_at"
+      ]
+    },
+    "ranking": {
+      "exposures": [
+        "position",
+        "assignment_probability"
+      ],
+      "products": [
+        "product_id",
+        "category",
+        "brand",
+        "description",
+        "price_paise",
+        "launch_at",
+        "color",
+        "scent",
+        "texture"
+      ],
+      "sessions": [
+        "customer_id",
+        "channel_id",
+        "device_class",
+        "started_at",
+        "surface"
+      ]
+    },
+    "search": {
+      "products": [
+        "product_id",
+        "description",
+        "price_paise",
+        "category"
+      ],
+      "queries": [
+        "query_text",
+        "price_max_paise",
+        "category_filter"
+      ]
+    }
+  },
+  "tables": {
+    "account_devices": {
+      "availability": "linked_at, first observed authorization for this pair",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Link id.",
+          "name": "link_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "customers",
+          "meaning": "Customer id.",
+          "name": "customer_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "devices",
+          "meaning": "Device id.",
+          "name": "device_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Linked at.",
+          "name": "linked_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        }
+      ],
+      "primary_key": "link_id",
+      "section": "inputs"
+    },
+    "actions": {
+      "availability": "occurred_at",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Action id.",
+          "name": "action_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "exposures",
+          "meaning": "Impression id.",
+          "name": "impression_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Action type.",
+          "name": "action_type",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Occurred at.",
+          "name": "occurred_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Dwell seconds.",
+          "name": "dwell_seconds",
+          "nullable": true,
+          "type": "int64"
+        }
+      ],
+      "primary_key": "action_id",
+      "section": "outcomes"
+    },
+    "ad_campaigns": {
+      "availability": "start_at; scheduled end and budget known then",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Ad campaign id.",
+          "name": "ad_campaign_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "advertisers",
+          "meaning": "Advertiser id.",
+          "name": "advertiser_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Start at.",
+          "name": "start_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "End at.",
+          "name": "end_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Budget paise. Integer paise.",
+          "name": "budget_paise",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Billing model.",
+          "name": "billing_model",
+          "nullable": false,
+          "type": "string"
+        }
+      ],
+      "primary_key": "ad_campaign_id",
+      "section": "inputs"
+    },
+    "ad_candidates": {
+      "availability": "parent ad request requested_at, remaining budget excludes outstanding reservations",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Ad candidate id.",
+          "name": "ad_candidate_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "ad_requests",
+          "meaning": "Ad request id.",
+          "name": "ad_request_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "ads",
+          "meaning": "Ad id.",
+          "name": "ad_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Probability candidate is shown at any position, conditional on candidate set and policy; zero is valid for unsupported deterministic candidates.",
+          "name": "inclusion_probability",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Request-time budget less charged costs and outstanding one-CPC reservations; no future click knowledge.",
+          "name": "remaining_budget_paise",
+          "nullable": false,
+          "type": "int64"
+        }
+      ],
+      "primary_key": "ad_candidate_id",
+      "section": "inputs"
+    },
+    "ad_clicks": {
+      "availability": "clicked_at",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Ad click id.",
+          "name": "ad_click_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "ad_impressions",
+          "meaning": "Ad impression id.",
+          "name": "ad_impression_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Clicked at.",
+          "name": "clicked_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        }
+      ],
+      "primary_key": "ad_click_id",
+      "section": "outcomes"
+    },
+    "ad_conversions": {
+      "availability": "converted_at",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Ad conversion id.",
+          "name": "ad_conversion_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "ad_clicks",
+          "meaning": "Ad click id.",
+          "name": "ad_click_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "transactions",
+          "meaning": "Transaction id.",
+          "name": "transaction_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Converted at.",
+          "name": "converted_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        }
+      ],
+      "primary_key": "ad_conversion_id",
+      "section": "outcomes"
+    },
+    "ad_costs": {
+      "availability": "charged_at",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Cost id.",
+          "name": "cost_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "ad_clicks",
+          "meaning": "Ad click id.",
+          "name": "ad_click_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "ad_campaigns",
+          "meaning": "Ad campaign id.",
+          "name": "ad_campaign_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Charged at.",
+          "name": "charged_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Amount paise. Integer paise.",
+          "name": "amount_paise",
+          "nullable": false,
+          "type": "int64"
+        }
+      ],
+      "primary_key": "cost_id",
+      "section": "outcomes"
+    },
+    "ad_impressions": {
+      "availability": "shown_at",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Ad impression id.",
+          "name": "ad_impression_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "ad_candidates",
+          "meaning": "Ad candidate id.",
+          "name": "ad_candidate_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Shown at.",
+          "name": "shown_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Position.",
+          "name": "position",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Probability for this specific candidate at this shown position, conditional on the logged eligible candidate set and policy.",
+          "name": "assignment_probability",
+          "nullable": false,
+          "type": "double"
+        }
+      ],
+      "primary_key": "ad_impression_id",
+      "section": "inputs"
+    },
+    "ad_outcomes": {
+      "availability": "available_at; null until full click/conversion window",
+      "fields": [
+        {
+          "foreign_key": "ad_impressions",
+          "meaning": "Ad impression id.",
+          "name": "ad_impression_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Click label.",
+          "name": "click_label",
+          "nullable": true,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Conversion label.",
+          "name": "conversion_label",
+          "nullable": true,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Click window end.",
+          "name": "click_window_end",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Attribution end.",
+          "name": "attribution_end",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Click censored.",
+          "name": "click_censored",
+          "nullable": false,
+          "type": "bool"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Conversion censored.",
+          "name": "conversion_censored",
+          "nullable": false,
+          "type": "bool"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Time this observation or mature outcome is available; incomplete labels stay null. Status rows use the observation cutoff for incomplete windows.",
+          "name": "available_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        }
+      ],
+      "primary_key": "ad_impression_id",
+      "section": "outcomes"
+    },
+    "ad_requests": {
+      "availability": "requested_at",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Ad request id.",
+          "name": "ad_request_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "sessions",
+          "meaning": "Session id.",
+          "name": "session_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Requested at.",
+          "name": "requested_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Placement.",
+          "name": "placement",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Policy id.",
+          "name": "policy_id",
+          "nullable": false,
+          "type": "string"
+        }
+      ],
+      "primary_key": "ad_request_id",
+      "section": "inputs"
+    },
+    "ad_truth": {
+      "availability": "Simulator truth; unavailable to predictors at every time",
+      "fields": [
+        {
+          "foreign_key": "ad_candidates",
+          "meaning": "Ad candidate id.",
+          "name": "ad_candidate_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Structural click probability.",
+          "name": "structural_click_probability",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Uniform draw.",
+          "name": "uniform_draw",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Truth-only Bernoulli outcome under exposure, not a feature or an unseen negative.",
+          "name": "potential_click",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Potential conversion.",
+          "name": "potential_conversion",
+          "nullable": false,
+          "type": "int64"
+        }
+      ],
+      "primary_key": "ad_candidate_id",
+      "section": "truth"
+    },
+    "adjudications": {
+      "availability": "adjudicated_at; noisy observed label, not true fraud",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Adjudication id.",
+          "name": "adjudication_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "authorizations",
+          "meaning": "Attempt id.",
+          "name": "attempt_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Adjudicated at.",
+          "name": "adjudicated_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Confirmed label.",
+          "name": "confirmed_label",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Confidence.",
+          "name": "confidence",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Policy version.",
+          "name": "policy_version",
+          "nullable": false,
+          "type": "string"
+        }
+      ],
+      "primary_key": "adjudication_id",
+      "section": "outcomes"
+    },
+    "ads": {
+      "availability": "campaign start_at, fixed before serving",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Ad id.",
+          "name": "ad_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "ad_campaigns",
+          "meaning": "Ad campaign id.",
+          "name": "ad_campaign_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "products",
+          "meaning": "Product id.",
+          "name": "product_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Creative.",
+          "name": "creative",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Bid paise. Integer paise.",
+          "name": "bid_paise",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Cpc paise. Integer paise.",
+          "name": "cpc_paise",
+          "nullable": false,
+          "type": "int64"
+        }
+      ],
+      "primary_key": "ad_id",
+      "section": "inputs"
+    },
+    "advertisers": {
+      "availability": "extension start, fixed fictional registry",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Advertiser id.",
+          "name": "advertiser_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Fictional name.",
+          "name": "fictional_name",
+          "nullable": false,
+          "type": "string"
+        }
+      ],
+      "primary_key": "advertiser_id",
+      "section": "inputs"
+    },
+    "annotations": {
+      "availability": "annotated_at",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Annotation id.",
+          "name": "annotation_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "posts",
+          "meaning": "Post id.",
+          "name": "post_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Annotator id.",
+          "name": "annotator_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Annotated at.",
+          "name": "annotated_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Harassment.",
+          "name": "harassment",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Unsafe claim.",
+          "name": "unsafe_claim",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Personal data.",
+          "name": "personal_data",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Spam.",
+          "name": "spam",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Confidence.",
+          "name": "confidence",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Policy version.",
+          "name": "policy_version",
+          "nullable": false,
+          "type": "string"
+        }
+      ],
+      "primary_key": "annotation_id",
+      "section": "outcomes"
+    },
+    "authorizations": {
+      "availability": "attempted_at for feature allowlist; authorized and transaction_id only after authorization response and excluded from features",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Attempt id.",
+          "name": "attempt_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "customers",
+          "meaning": "Customer id.",
+          "name": "customer_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "devices",
+          "meaning": "Device id.",
+          "name": "device_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "products",
+          "meaning": "Product id.",
+          "name": "product_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Attempted at.",
+          "name": "attempted_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Amount paise. Integer paise.",
+          "name": "amount_paise",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Count of earlier authorizations by the same customer in the previous inclusive hour.",
+          "name": "velocity_1h",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "True for the first observed customer-device pair at this attempt; later pairs are false.",
+          "name": "new_device",
+          "nullable": false,
+          "type": "bool"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Authorized.",
+          "name": "authorized",
+          "nullable": false,
+          "type": "bool"
+        },
+        {
+          "foreign_key": "transactions",
+          "meaning": "Transaction id.",
+          "name": "transaction_id",
+          "nullable": true,
+          "type": "string"
+        }
+      ],
+      "primary_key": "attempt_id",
+      "section": "inputs"
+    },
+    "candidate_truth": {
+      "availability": "Simulator truth; unavailable to predictors at every time",
+      "fields": [
+        {
+          "foreign_key": "candidates",
+          "meaning": "Candidate id.",
+          "name": "candidate_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Truth-only ordinal judgment 0\u20133, independent of displayed rank.",
+          "name": "relevance_grade",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Affinity.",
+          "name": "affinity",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Temporal preference.",
+          "name": "temporal_preference",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Price effect.",
+          "name": "price_effect",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Seasonality.",
+          "name": "seasonality",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Channel effect.",
+          "name": "channel_effect",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Freshness.",
+          "name": "freshness",
+          "nullable": false,
+          "type": "double"
+        }
+      ],
+      "primary_key": "candidate_id",
+      "section": "truth"
+    },
+    "candidates": {
+      "availability": "parent request requested_at, before exposure selection",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Candidate id.",
+          "name": "candidate_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "requests",
+          "meaning": "Request id.",
+          "name": "request_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "products",
+          "meaning": "Product id.",
+          "name": "product_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "content",
+          "meaning": "Content id.",
+          "name": "content_id",
+          "nullable": true,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Probability candidate is shown at any position, conditional on candidate set and policy; zero is valid for unsupported deterministic candidates.",
+          "name": "inclusion_probability",
+          "nullable": false,
+          "type": "double"
+        }
+      ],
+      "primary_key": "candidate_id",
+      "section": "inputs"
+    },
+    "channels": {
+      "availability": "opening_at",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Channel id.",
+          "name": "channel_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Channel type.",
+          "name": "channel_type",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Opening at.",
+          "name": "opening_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        }
+      ],
+      "primary_key": "channel_id",
+      "section": "inputs"
+    },
+    "content": {
+      "availability": "published_at",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Content id.",
+          "name": "content_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "products",
+          "meaning": "Product id.",
+          "name": "product_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Kind.",
+          "name": "kind",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Title.",
+          "name": "title",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Published at.",
+          "name": "published_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        }
+      ],
+      "primary_key": "content_id",
+      "section": "inputs"
+    },
+    "conversions": {
+      "availability": "converted_at",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Conversion id.",
+          "name": "conversion_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "exposures",
+          "meaning": "Impression id.",
+          "name": "impression_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "actions",
+          "meaning": "Cart action id.",
+          "name": "cart_action_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "transactions",
+          "meaning": "Transaction id.",
+          "name": "transaction_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Converted at.",
+          "name": "converted_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        }
+      ],
+      "primary_key": "conversion_id",
+      "section": "outcomes"
+    },
+    "customers": {
+      "availability": "registration_at; only registration and region copied, no final customer state",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Customer id.",
+          "name": "customer_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Registration at.",
+          "name": "registration_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Region.",
+          "name": "region",
+          "nullable": false,
+          "type": "string"
+        }
+      ],
+      "primary_key": "customer_id",
+      "section": "inputs"
+    },
+    "devices": {
+      "availability": "created_at",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Device id.",
+          "name": "device_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Device class.",
+          "name": "device_class",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Created at.",
+          "name": "created_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        }
+      ],
+      "primary_key": "device_id",
+      "section": "inputs"
+    },
+    "disputes": {
+      "availability": "filed_at",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Dispute id.",
+          "name": "dispute_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "authorizations",
+          "meaning": "Attempt id.",
+          "name": "attempt_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "transactions",
+          "meaning": "Transaction id.",
+          "name": "transaction_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Filed at.",
+          "name": "filed_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Category.",
+          "name": "category",
+          "nullable": false,
+          "type": "string"
+        }
+      ],
+      "primary_key": "dispute_id",
+      "section": "outcomes"
+    },
+    "exposure_outcomes": {
+      "availability": "available_at; use only nonnull labels after complete windows",
+      "fields": [
+        {
+          "foreign_key": "exposures",
+          "meaning": "Impression id.",
+          "name": "impression_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Click label.",
+          "name": "click_label",
+          "nullable": true,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Purchase label.",
+          "name": "purchase_label",
+          "nullable": true,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Click window end.",
+          "name": "click_window_end",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Purchase window end.",
+          "name": "purchase_window_end",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Click censored.",
+          "name": "click_censored",
+          "nullable": false,
+          "type": "bool"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Purchase censored.",
+          "name": "purchase_censored",
+          "nullable": false,
+          "type": "bool"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Time this observation or mature outcome is available; incomplete labels stay null. Status rows use the observation cutoff for incomplete windows.",
+          "name": "available_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        }
+      ],
+      "primary_key": "impression_id",
+      "section": "outcomes"
+    },
+    "exposure_truth": {
+      "availability": "Simulator truth; unavailable to predictors at every time",
+      "fields": [
+        {
+          "foreign_key": "exposures",
+          "meaning": "Impression id.",
+          "name": "impression_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Structural click probability.",
+          "name": "structural_click_probability",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Position multiplier.",
+          "name": "position_multiplier",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Uniform draw.",
+          "name": "uniform_draw",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Truth-only Bernoulli outcome under exposure, not a feature or an unseen negative.",
+          "name": "potential_click",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Potential purchase.",
+          "name": "potential_purchase",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Potential click at.",
+          "name": "potential_click_at",
+          "nullable": true,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Potential purchase at.",
+          "name": "potential_purchase_at",
+          "nullable": true,
+          "type": "timestamp[ms]"
+        }
+      ],
+      "primary_key": "impression_id",
+      "section": "truth"
+    },
+    "exposures": {
+      "availability": "shown_at",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Impression id.",
+          "name": "impression_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "candidates",
+          "meaning": "Candidate id.",
+          "name": "candidate_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "requests",
+          "meaning": "Request id.",
+          "name": "request_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Shown at.",
+          "name": "shown_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Position.",
+          "name": "position",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Probability for this specific candidate at this shown position, conditional on the logged eligible candidate set and policy.",
+          "name": "assignment_probability",
+          "nullable": false,
+          "type": "double"
+        }
+      ],
+      "primary_key": "impression_id",
+      "section": "inputs"
+    },
+    "fraud_label_status": {
+      "availability": "label_window_end is a known 45-day horizon; label_censored marks incomplete maximum window, even if an early adjudication is already available",
+      "fields": [
+        {
+          "foreign_key": "authorizations",
+          "meaning": "Attempt id.",
+          "name": "attempt_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Label window end.",
+          "name": "label_window_end",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Label censored.",
+          "name": "label_censored",
+          "nullable": false,
+          "type": "bool"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Time this observation or mature outcome is available; incomplete labels stay null. Status rows use the observation cutoff for incomplete windows.",
+          "name": "available_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        }
+      ],
+      "primary_key": "attempt_id",
+      "section": "outcomes"
+    },
+    "fraud_truth": {
+      "availability": "Simulator truth; unavailable to predictors at every time",
+      "fields": [
+        {
+          "foreign_key": "authorizations",
+          "meaning": "Attempt id.",
+          "name": "attempt_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Fraud probability.",
+          "name": "fraud_probability",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "True fraud.",
+          "name": "true_fraud",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Population.",
+          "name": "population",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Label delay days.",
+          "name": "label_delay_days",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Detection probability.",
+          "name": "detection_probability",
+          "nullable": false,
+          "type": "double"
+        }
+      ],
+      "primary_key": "attempt_id",
+      "section": "truth"
+    },
+    "investigations": {
+      "availability": "opened_at",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Investigation id.",
+          "name": "investigation_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "authorizations",
+          "meaning": "Attempt id.",
+          "name": "attempt_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Opened at.",
+          "name": "opened_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Reason.",
+          "name": "reason",
+          "nullable": false,
+          "type": "string"
+        }
+      ],
+      "primary_key": "investigation_id",
+      "section": "outcomes"
+    },
+    "moderation_adjudications": {
+      "availability": "adjudicated_at",
+      "fields": [
+        {
+          "foreign_key": "posts",
+          "meaning": "Post id.",
+          "name": "post_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Adjudicated at.",
+          "name": "adjudicated_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Harassment.",
+          "name": "harassment",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Unsafe claim.",
+          "name": "unsafe_claim",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Personal data.",
+          "name": "personal_data",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Spam.",
+          "name": "spam",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Mean annotator-majority disagreement across three votes and four labels.",
+          "name": "disagreement",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Policy version.",
+          "name": "policy_version",
+          "nullable": false,
+          "type": "string"
+        }
+      ],
+      "primary_key": "post_id",
+      "section": "outcomes"
+    },
+    "moderation_status": {
+      "availability": "label_window_end is a known 14-day maximum; early adjudication may already exist",
+      "fields": [
+        {
+          "foreign_key": "posts",
+          "meaning": "Post id.",
+          "name": "post_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Label window end.",
+          "name": "label_window_end",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Label censored.",
+          "name": "label_censored",
+          "nullable": false,
+          "type": "bool"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Time this observation or mature outcome is available; incomplete labels stay null. Status rows use the observation cutoff for incomplete windows.",
+          "name": "available_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        }
+      ],
+      "primary_key": "post_id",
+      "section": "outcomes"
+    },
+    "moderation_truth": {
+      "availability": "Simulator truth; unavailable to predictors at every time",
+      "fields": [
+        {
+          "foreign_key": "posts",
+          "meaning": "Post id.",
+          "name": "post_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Template family.",
+          "name": "template_family",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Harassment.",
+          "name": "harassment",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Unsafe claim.",
+          "name": "unsafe_claim",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Personal data.",
+          "name": "personal_data",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Spam.",
+          "name": "spam",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Ambiguous.",
+          "name": "ambiguous",
+          "nullable": false,
+          "type": "bool"
+        }
+      ],
+      "primary_key": "post_id",
+      "section": "truth"
+    },
+    "posts": {
+      "availability": "created_at",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Post id.",
+          "name": "post_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "customers",
+          "meaning": "Customer id.",
+          "name": "customer_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Conversation id.",
+          "name": "conversation_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "products",
+          "meaning": "Product id.",
+          "name": "product_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Created at.",
+          "name": "created_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Content type.",
+          "name": "content_type",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Text.",
+          "name": "text",
+          "nullable": false,
+          "type": "string"
+        }
+      ],
+      "primary_key": "post_id",
+      "section": "inputs"
+    },
+    "product_truth": {
+      "availability": "Simulator truth; unavailable to predictors at every time",
+      "fields": [
+        {
+          "foreign_key": "products",
+          "meaning": "Product id.",
+          "name": "product_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Vector 0.",
+          "name": "vector_0",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Vector 1.",
+          "name": "vector_1",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Vector 2.",
+          "name": "vector_2",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Popularity weight.",
+          "name": "popularity_weight",
+          "nullable": false,
+          "type": "double"
+        }
+      ],
+      "primary_key": "product_id",
+      "section": "truth"
+    },
+    "products": {
+      "availability": "launch_at; static fictional attributes and planned retirement schedule",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Product id.",
+          "name": "product_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Category.",
+          "name": "category",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Brand.",
+          "name": "brand",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Name.",
+          "name": "name",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Description.",
+          "name": "description",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Retail amount copied exactly from the approved product master.",
+          "name": "price_paise",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Launch at.",
+          "name": "launch_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Retire at.",
+          "name": "retire_at",
+          "nullable": true,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Color.",
+          "name": "color",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Scent.",
+          "name": "scent",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Texture.",
+          "name": "texture",
+          "nullable": false,
+          "type": "string"
+        }
+      ],
+      "primary_key": "product_id",
+      "section": "inputs"
+    },
+    "queries": {
+      "availability": "parent request requested_at",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Query id.",
+          "name": "query_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "requests",
+          "meaning": "Request id.",
+          "name": "request_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Query text.",
+          "name": "query_text",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Price max paise. Integer paise.",
+          "name": "price_max_paise",
+          "nullable": true,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Category filter.",
+          "name": "category_filter",
+          "nullable": true,
+          "type": "string"
+        },
+        {
+          "foreign_key": "queries",
+          "meaning": "Reformulates query id.",
+          "name": "reformulates_query_id",
+          "nullable": true,
+          "type": "string"
+        }
+      ],
+      "primary_key": "query_id",
+      "section": "inputs"
+    },
+    "refunds": {
+      "availability": "refunded_at",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Refund id.",
+          "name": "refund_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "authorizations",
+          "meaning": "Attempt id.",
+          "name": "attempt_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "transactions",
+          "meaning": "Transaction id.",
+          "name": "transaction_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Refunded at.",
+          "name": "refunded_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Amount paise. Integer paise.",
+          "name": "amount_paise",
+          "nullable": false,
+          "type": "int64"
+        }
+      ],
+      "primary_key": "refund_id",
+      "section": "outcomes"
+    },
+    "requests": {
+      "availability": "requested_at",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Request id.",
+          "name": "request_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "sessions",
+          "meaning": "Session id.",
+          "name": "session_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Requested at.",
+          "name": "requested_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Policy id.",
+          "name": "policy_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Exploration probability.",
+          "name": "exploration_probability",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Slots.",
+          "name": "slots",
+          "nullable": false,
+          "type": "int64"
+        }
+      ],
+      "primary_key": "request_id",
+      "section": "inputs"
+    },
+    "session_outcomes": {
+      "availability": "available_at; abandonment null for incomplete ten-minute session window",
+      "fields": [
+        {
+          "foreign_key": "sessions",
+          "meaning": "Session id.",
+          "name": "session_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Abandoned.",
+          "name": "abandoned",
+          "nullable": true,
+          "type": "bool"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Observed clicks.",
+          "name": "observed_clicks",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Session censored.",
+          "name": "session_censored",
+          "nullable": false,
+          "type": "bool"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Time this observation or mature outcome is available; incomplete labels stay null. Status rows use the observation cutoff for incomplete windows.",
+          "name": "available_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        }
+      ],
+      "primary_key": "session_id",
+      "section": "outcomes"
+    },
+    "sessions": {
+      "availability": "started_at",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Session id.",
+          "name": "session_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "customers",
+          "meaning": "Customer id.",
+          "name": "customer_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "channels",
+          "meaning": "Channel id.",
+          "name": "channel_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Device class.",
+          "name": "device_class",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Started at.",
+          "name": "started_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Surface.",
+          "name": "surface",
+          "nullable": false,
+          "type": "string"
+        }
+      ],
+      "primary_key": "session_id",
+      "section": "inputs"
+    },
+    "split_membership": {
+      "availability": "offline evaluation metadata, never a prediction feature",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Entity id.",
+          "name": "entity_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Entity kind.",
+          "name": "entity_kind",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Partition.",
+          "name": "partition",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Group id.",
+          "name": "group_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "No extension discovery history before test; baseline accounts may be established.",
+          "name": "cold_start",
+          "nullable": false,
+          "type": "bool"
+        }
+      ],
+      "primary_key": "entity_id",
+      "section": "inputs"
+    },
+    "transactions": {
+      "availability": "occurred_at, alternative scenario only",
+      "fields": [
+        {
+          "foreign_key": null,
+          "meaning": "Transaction id.",
+          "name": "transaction_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "customers",
+          "meaning": "Customer id.",
+          "name": "customer_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": "products",
+          "meaning": "Product id.",
+          "name": "product_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Occurred at.",
+          "name": "occurred_at",
+          "nullable": false,
+          "type": "timestamp[ms]"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Amount paise. Integer paise.",
+          "name": "amount_paise",
+          "nullable": false,
+          "type": "int64"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Source.",
+          "name": "source",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Alternative simulated commerce; not a baseline order ledger.",
+          "name": "scenario_namespace",
+          "nullable": false,
+          "type": "string"
+        }
+      ],
+      "primary_key": "transaction_id",
+      "section": "outcomes"
+    },
+    "user_truth": {
+      "availability": "Simulator truth; unavailable to predictors at every time",
+      "fields": [
+        {
+          "foreign_key": "customers",
+          "meaning": "Customer id.",
+          "name": "customer_id",
+          "nullable": false,
+          "type": "string"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Affinity 0.",
+          "name": "affinity_0",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Affinity 1.",
+          "name": "affinity_1",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Affinity 2.",
+          "name": "affinity_2",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Drift 0.",
+          "name": "drift_0",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Drift 1.",
+          "name": "drift_1",
+          "nullable": false,
+          "type": "double"
+        },
+        {
+          "foreign_key": null,
+          "meaning": "Drift 2.",
+          "name": "drift_2",
+          "nullable": false,
+          "type": "double"
+        }
+      ],
+      "primary_key": "customer_id",
+      "section": "truth"
+    }
+  },
+  "version": "0b.1.0"
+}

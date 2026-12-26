@@ -1,0 +1,15 @@
+{
+  "datasets": {
+    "MAP_priors": "Gaussian and Laplace prior densities.",
+    "activation_values": "Scalar activation values and derivatives. NaN at ReLU zero is intentional.",
+    "class_prototypes": "Two semantic class vectors for zero-shot geometry.",
+    "divergence": "Two normalized positive discrete probability vectors.",
+    "gumbel_softmax": "Standard Gumbel draws and temperature-controlled simplex values.",
+    "source_domain": "120 labelled source vectors.",
+    "target_few_shot": "12 labelled target vectors.",
+    "target_unlabelled": "108 target vectors without labels."
+  },
+  "objective": "Cover additional mathematical topics found in the source notebook.",
+  "truth_location": "ground_truth/small/mathematical/M_fixed_fixtures.json",
+  "validation": "Simplex sum, fixed Jacobian, exact rank-nullity, normalized distributions and isolated target labels."
+}

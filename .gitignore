@@ -1,0 +1,30 @@
+# Local environments and caches
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+Thumbs.db
+# Credentials and private local settings
+.env
+.env.*
+.kaggle/
+kaggle.json
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+.idea/
+.vscode/
+# Local outputs only; approved data is intentionally tracked
+/dist/
+/build/
+/uploads/
+/reports/
+*.log
+*.xml
+*.ipynb

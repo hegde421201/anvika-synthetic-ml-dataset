@@ -1,0 +1,7 @@
+{
+  "assignment_probability": 0.5,
+  "clv_definition": "Present contribution conditional on retention; zero if churned; one fixed-cost intervention",
+  "oracle_values_location": "K_counterfactuals.csv in ground_truth",
+  "predictor_benchmark": false,
+  "utility": "(p0-p1)*contribution_clv-offer_cost"
+}

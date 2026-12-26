@@ -1,0 +1,28 @@
+{
+  "chain_rule_fixture": "f(x) = log(1 + exp(w^T x + b))",
+  "optimizer_parameters": {
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_epsilon": 1e-08,
+    "learning_rate": 0.001,
+    "momentum": 0.9
+  },
+  "quadratic_hessian": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      100
+    ]
+  ],
+  "quadratic_minimizer": [
+    2,
+    -1
+  ],
+  "rosenbrock": {
+    "a": 1,
+    "b": 100
+  }
+}

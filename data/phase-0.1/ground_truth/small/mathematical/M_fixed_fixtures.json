@@ -1,0 +1,167 @@
+{
+  "KL_p_q": 0.2332113080895542,
+  "attention": {
+    "k": [
+      [
+        1,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "q": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "scale": 1.4142135623730951,
+    "v": [
+      [
+        0.2,
+        0.8
+      ],
+      [
+        0.7,
+        0.3
+      ]
+    ]
+  },
+  "determinant": {
+    "determinant": 5,
+    "matrix": [
+      [
+        3,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  },
+  "domain_offset": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "domain_transform": [
+    [
+      1.3,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.7,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.1
+    ]
+  ],
+  "entropy_bits": 1.4854752972273344,
+  "gumbel_logits": [
+    0.3,
+    -0.4,
+    1.2
+  ],
+  "jacobian": {
+    "expected": [
+      [
+        2,
+        1
+      ],
+      [
+        -0.8322936730942848,
+        -0.4161468365471424
+      ]
+    ],
+    "map": "f(x,y)=(x^2+y,sin(x*y))",
+    "point": [
+      1,
+      2
+    ]
+  },
+  "network": {
+    "activation": "tanh",
+    "b1": [
+      0.1,
+      -0.2
+    ],
+    "b2": 0.2,
+    "input": [
+      0.4,
+      -0.7
+    ],
+    "label": 1,
+    "loss": "binary_cross_entropy",
+    "output": "sigmoid",
+    "w1": [
+      [
+        0.2,
+        -0.3
+      ],
+      [
+        0.6,
+        0.1
+      ]
+    ],
+    "w2": [
+      0.5,
+      -0.4
+    ]
+  },
+  "objective": "Fixed values support future derivatives, priors, local neighbourhoods and representation studies. No training or algorithm fitting is performed.",
+  "rank_nullity": {
+    "columns": 4,
+    "fixture": "B/singular.csv",
+    "nullity": 2,
+    "rank": 2
+  },
+  "similarity_objectives": [
+    "silhouette: (b-a)/max(a,b)",
+    "t-SNE: KL(P||Q)",
+    "GMM: sum_k pi_k Normal(x|mu_k,Sigma_k)"
+  ],
+  "taylor": {
+    "hessian": [
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        8
+      ]
+    ],
+    "max_stable_gd_step": 0.25,
+    "minimizer": [
+      1,
+      -2
+    ]
+  },
+  "temperatures": [
+    0.2,
+    1.0,
+    3.0
+  ]
+}

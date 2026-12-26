@@ -1,0 +1,49 @@
+{
+  "angle_interval": [
+    0.0,
+    3.141592653589793
+  ],
+  "centers": [
+    [
+      0.0,
+      0.6366197723675814
+    ],
+    [
+      1.0,
+      -0.6366197723675814
+    ]
+  ],
+  "component_weights": [
+    0.2,
+    0.8
+  ],
+  "coordinate_noise_sd": 0.06,
+  "geometry": "two shifted semicircles with opposite vertical orientation",
+  "outlier_rows": [
+    238,
+    778,
+    232,
+    927,
+    1007,
+    970,
+    720,
+    451,
+    545,
+    916,
+    148,
+    328,
+    305,
+    644,
+    835,
+    145,
+    810,
+    143,
+    424,
+    380,
+    225,
+    960,
+    594,
+    709
+  ],
+  "radius": 1.0
+}

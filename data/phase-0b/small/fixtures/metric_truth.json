@@ -1,0 +1,63 @@
+{
+  "calibration": "Independent Bernoulli draws; pCTR is fixture-only, never an enterprise predictor.",
+  "fraud_costs_paise": {
+    "false_negative": 50000,
+    "false_positive": 750,
+    "review": 200
+  },
+  "multilabel": {
+    "fn": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "fp": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "micro_precision": 0.6,
+    "micro_recall": 0.6,
+    "tp": [
+      2,
+      1,
+      0,
+      0
+    ]
+  },
+  "overlap_restricted_value": 0.5,
+  "ranking_at_3": {
+    "Q-cold": {
+      "dcg": 5.392789260714372,
+      "ndcg": 0.5741414090136012,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "reciprocal_rank": 0.5
+    },
+    "Q-ties": {
+      "dcg": 5.4165082750002025,
+      "ndcg": 0.5766666455144387,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "reciprocal_rank": 1.0
+    }
+  },
+  "text_document_frequency": {
+    "balm": 2,
+    "cedar": 3,
+    "clear": 2,
+    "cream": 3,
+    "gentle": 2,
+    "light": 2,
+    "pearl": 3,
+    "plum": 1,
+    "soft": 2,
+    "velvet": 2,
+    "wash": 2
+  },
+  "tie_rule": "descending score, then ascending item ID",
+  "unsupported_target_mass": 0.25,
+  "weighted_positive_total": 13.0
+}
